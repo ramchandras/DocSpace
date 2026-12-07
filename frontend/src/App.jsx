@@ -84,55 +84,30 @@ function Dashboard() {
   };
 
   // Upload file
-  const handleFileUpload = async (event) => {
-    const file = event.target.files?.[0];
+const handleFileUpload = async (event) => {
+  const file = event.target.files?.[0];
 
-    if (!file) return;
+  if (!file) return;
 
-    const allowedExtensions = [".txt", ".pdf", ".docx"];
-    const extension = file.name
-      .substring(file.name.lastIndexOf("."))
-      .toLowerCase();
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
 
-    if (!allowedExtensions.includes(extension)) {
-      setError("Only TXT, PDF, and DOCX files are allowed.");
-      event.target.value = "";
-      return;
-    }
+    await api.post("/upload", formData, {
+      headers: {
+        "Content-Type": undefined,
+      },
+    });
 
-    if (file.size > 10 * 1024 * 1024) {
-      setError("File size must not exceed 10 MB.");
-      event.target.value = "";
-      return;
-    }
+    await fetchDocuments();
+    setError("");
+  } catch (err) {
+    console.error("Upload failed:", err.response?.data || err);
+    setError(err.response?.data?.message || "File upload failed.");
+  }
 
-    try {
-      setUploading(true);
-      setError("");
-
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const response = await api.post("/upload", formData);
-
-      const uploadedDocument = response.data.document;
-
-      setDocuments((previous) => [
-        uploadedDocument,
-        ...previous,
-      ]);
-    } catch (err) {
-      console.error("File upload failed:", err);
-      setError(
-        err.response?.data?.message ||
-          "Unable to upload file. Please try again."
-      );
-    } finally {
-      setUploading(false);
-      event.target.value = "";
-    }
-  };
-
+  event.target.value = "";
+};
   // Search documents
   const filteredDocuments = documents.filter((document) =>
     document.title.toLowerCase().includes(search.toLowerCase())
