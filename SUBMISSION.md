@@ -54,3 +54,8 @@ React, Vite, Tailwind CSS, Node.js, Express, Prisma, PostgreSQL, Supabase, TipTa
 ## Final Notes
 
 The application was developed as a time-bound full-stack product engineering assessment. The focus was on delivering the core document management, editing, sharing, and deployment functionality.
+
+
+## Walkthrough Video
+
+[Watch DocSpace Demo](https://www.loom.com/share/9bfffd16f0c64120811bd2f3e7112e07)
