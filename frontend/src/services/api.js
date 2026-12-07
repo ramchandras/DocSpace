@@ -1,0 +1,20 @@
+
+import axios from "axios";
+
+// Demo user: Sam Taylor
+export const CURRENT_USER_ID =
+  "39ce1dcb-e4bf-40db-a822-f6d2db3877a2";
+
+const api = axios.create({
+  baseURL: "http://localhost:5000/api",
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+api.interceptors.request.use((config) => {
+  config.headers["x-user-id"] = CURRENT_USER_ID;
+  return config;
+});
+
+export default api;
