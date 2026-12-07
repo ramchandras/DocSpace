@@ -2,7 +2,7 @@
 import axios from "axios";
 
 // Demo user: Alex Morgan
-export const CURRENT_USER_ID = "39ce1dcb-e4bf-40db-a822-f6d2db3877a2";
+export const CURRENT_USER_ID = "2baed98b-1262-4d20-9473-edabe16d3863";
 
 const api = axios.create({
   baseURL: "https://docspace-api-7m2e.onrender.com/api",
