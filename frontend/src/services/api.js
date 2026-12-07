@@ -6,7 +6,7 @@ export const CURRENT_USER_ID =
   "39ce1dcb-e4bf-40db-a822-f6d2db3877a2";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/api",
+ baseURL: "https://docspace-api-7m2e.onrender.com/api"
   headers: {
     "Content-Type": "application/json",
   },
